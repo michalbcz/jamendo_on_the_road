@@ -1,7 +1,7 @@
 var Jamendo = function(clientId) {
 	
 	this.clientId = clientId;	
-	this.baseUrl = "http://api.jamendo.com/v3.0";
+	this.baseUrl = "https://api.jamendo.com/v3.0";
 
 	return this;	
 

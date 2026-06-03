@@ -204,7 +204,7 @@ function animateCar(points, index, previousMarker) {
 
 function playSong(latitude, longitude) {
 
-	var apiUrl = 'http://api.jamendo.com/v3.0/artists/locations?client_id=2b8e7ae9&format=json&limit=5&haslocation=true&location_radius=50&location_coords=' + latitude + "_" + longitude;
+	var apiUrl = 'https://api.jamendo.com/v3.0/artists/locations?client_id=1b53e3b0&format=json&limit=5&haslocation=true&location_radius=50&location_coords=' + latitude + "_" + longitude;
 	console.log("Obtaining data from Jamendo API with url: ", apiUrl);
 	$.ajax({
 		url: apiUrl,
@@ -224,7 +224,7 @@ function playSong(latitude, longitude) {
 		console.debug("Bands concat result: ", bands);
 
 		// start to play song
-		var jamendo = new Jamendo("2b8e7ae9");
+		var jamendo = new Jamendo("1b53e3b0");
 
 		jamendo.getTracksForArtist({ id: bands}, function(data) {
 
