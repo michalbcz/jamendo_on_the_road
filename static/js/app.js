@@ -1,12 +1,15 @@
 $(function() {
 
-	google.load('maps', '3.x', { callback: initialize, other_params: "sensor=true"});	
+	google.load('maps', '3.x', { callback: initialize, other_params: "sensor=true&libraries=geometry"});
 
 });
 
 window.alreadyPlayed = [];
 window.animationHeartBeat = 10000;
 window.counter = Math.round(300000 / animationHeartBeat);
+
+window.carIconImage = new Image();
+window.carIconImage.src = '/images/car_icon.png';
 
 
 Array.prototype.remove = function(elementsToBeRemoved) {
@@ -180,12 +183,30 @@ function animateCar(points, index, previousMarker) {
 	if(previousMarker) {
 		previousMarker.setVisible(false);
 	}
+	var heading = 0;
+	if (index > 0 && points[index - 1] && points[index]) {
+		heading = google.maps.geometry.spherical.computeHeading(points[index - 1], points[index]);
+	} else if (points.length > 1 && points[0] && points[1]) {
+		heading = google.maps.geometry.spherical.computeHeading(points[0], points[1]);
+	}
+
+	var canvas = document.createElement("canvas");
+	canvas.width = 40;
+	canvas.height = 40;
+	var ctx = canvas.getContext("2d");
+
+	ctx.translate(20, 20);
+	ctx.rotate(heading * Math.PI / 180);
+	ctx.drawImage(window.carIconImage, -20, -20, 40, 40);
+
+	var rotatedIconUrl = canvas.toDataURL();
 
 	var carMarker = new google.maps.Marker({
 	      position: points[index],
 	      map: map,
-	      icon: { url: '/images/car_icon.png', anchor: new google.maps.Point(22,22), scaledSize: new google.maps.Size(40, 40) }	
+	      icon: { url: rotatedIconUrl, anchor: new google.maps.Point(20, 20) }
 	});
+
 
 	var markerPosition = window.currentMarkerPosition = carMarker.getPosition();
 	console.log("Iteration number: ", index, "new poistion:", markerPosition);
